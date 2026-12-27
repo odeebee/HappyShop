@@ -60,6 +60,7 @@ public class Main extends Application {
 
         startEmergencyExit();
 
+
         // Note: You may temporarily comment out duplicate UIs to create more screen space,
         // but the system should still correctly synchronise data across clients.
     }

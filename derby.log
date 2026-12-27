@@ -1,13 +1,13 @@
 ----------------------------------------------------------------
-Tue Nov 10 16:50:04 GMT 2026:
-Booting Derby version The Apache Software Foundation - Apache Derby - 10.17.1.0 - (1913217): instance a816c00e-01a1-c65d-e2d7-000002101c30 
-on database directory C:\Users\wb283\IdeaProjects\HappyShop\happyShopDB with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@27c170f0 
-Loaded from file:/C:/Users/wb283/.m2/repository/org/apache/derby/derby/10.17.1.0/derby-10.17.1.0.jar
-java.vendor=Eclipse Adoptium
-java.runtime.version=25.0.5+8-LTS
-user.dir=C:\Users\wb283\IdeaProjects\HappyShop
-os.name=Windows 11
+Sun Dec 27 16:33:25 GMT 2026:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.17.1.0 - (1913217): instance a816c00e-01a2-b859-893b-000001d4a000 
+on database directory /home/wb/IdeaProjects/HappyShop/happyShopDB with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@4617c264 
+Loaded from file:/home/wb/.m2/repository/org/apache/derby/derby/10.17.1.0/derby-10.17.1.0.jar
+java.vendor=SAP SE
+java.runtime.version=25.0.5.1+2-LTS
+user.dir=/home/wb/IdeaProjects/HappyShop
+os.name=Linux
 os.arch=amd64
-os.version=10.0
+os.version=6.12.107+deb13-amd64
 derby.system.home=null
 Database Class Loader started - derby.database.classpath=''

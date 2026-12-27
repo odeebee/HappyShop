@@ -7,6 +7,7 @@ import ci553.happyshop.client.picker.PickerModel;
 import ci553.happyshop.storageAccess.OrderFileManager;
 import ci553.happyshop.utility.StorageLocation;
 
+import java.beans.PropertyChangeListener;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -20,6 +21,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
+
+import java.beans.PropertyChangeSupport;
 
 /**
  * <p>{@code OrderHub} serves as the heart of the ordering system.
@@ -42,6 +45,7 @@ import java.util.stream.Stream;
 public class OrderHub  {
     private static OrderHub orderHub; //singleton instance
 
+    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
     // Three folders where order files are stored, organised by order state
     private final Path orderedPath = StorageLocation.orderedPath;
     private final Path progressingPath = StorageLocation.progressingPath;
@@ -80,6 +84,10 @@ public class OrderHub  {
             return orderHub;
     }
 
+    // PCS / PCL stuff - I hate this
+    public void addPropertyChangeListener(PropertyChangeListener l){
+        pcs.addPropertyChangeListener(l);
+    }
     //Creates a new order using the provided list of products.
     //and also notify PickerModels and orderDashboards
     public Order newOrder(ArrayList<Product> trolley) {
@@ -94,8 +102,11 @@ public class OrderHub  {
         OrderFileManager.createOrderFile(path, orderId, orderDetail);
 
         orderMap.put(orderId, theOrder.getState()); //add the order to orderMap,state is Ordered initially
-        notifyOrderDashboards(); //notify OrderDashboards
+        //GET RID REPLACE WITH PCL/PCS
+        //
+        //notifyOrderDashboards(); //notify OrderDashboards
         notifyPickerModels();//notify PickerModels
+        pcs.firePropertyChange("newOrder",null,orderMap);
         return theOrder;
     }
 

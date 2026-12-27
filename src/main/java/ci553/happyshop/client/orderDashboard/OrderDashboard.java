@@ -1,5 +1,6 @@
 package ci553.happyshop.client.orderDashboard;
 
+import ci553.happyshop.catalogue.Order;
 import ci553.happyshop.orderManagement.OrderHub;
 import ci553.happyshop.orderManagement.OrderState;
 import ci553.happyshop.utility.UIStyle;
@@ -14,12 +15,14 @@ import javafx.stage.Stage;
 import java.util.Map;
 import java.util.TreeMap;
 
+import java.beans.PropertyChangeListener;
+
 /**
  * OrderDashboard displays active orders and their status for customer tracking.
  * It shows the orderMap (a list of orders with their current status) in a TextArea.
  * The orderMap data is received from the OrderHub, which this dashboard observes.
  */
-public class OrderDashboard {
+public class OrderDashboard implements PropertyChangeListener{
     private final int WIDTH = UIStyle.orderDashBoardWinWidth;
     private final int HEIGHT = UIStyle.orderDashBoardWinHeight;
 
@@ -27,6 +30,14 @@ public class OrderDashboard {
     private static final TreeMap<Integer, OrderState> orderMap = new TreeMap<>();
     private final TextArea taOrderMap; //area to show orderMap on the GUI
 
+    @Override
+    public void propertyChange(java.beans.PropertyChangeEvent e){
+        if("newOrder".equals(e.getPropertyName())){
+            TreeMap<Integer,OrderState> orderMap = (TreeMap<Integer,OrderState>) e.getNewValue();
+            setOrderMap(orderMap);
+
+        }
+    }
      //Constructor initializes the UI, a title Label, and a TextArea for displaying the orderMap.
     public OrderDashboard() {
         Label laTitle = new Label("Order_ID,  Status");
@@ -57,6 +68,7 @@ public class OrderDashboard {
     public void registerWithOrderHub(){
         OrderHub orderHub = OrderHub.getOrderHub();
         orderHub.registerOrderDashboard(this);
+        orderHub.addPropertyChangeListener(this);
     }
 
     /**
